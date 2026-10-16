@@ -1,0 +1,30 @@
+version: 2
+
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 5
+    groups:
+      # Peer dependencies move together with the services that consume this kit.
+      express-pg-zod:
+        patterns: ["express", "@types/express", "pg", "@types/pg", "zod"]
+      logging:
+        patterns: ["pino", "pino-http"]
+      tooling:
+        dependency-type: development
+    ignore:
+      # TypeScript 7 breaks typescript-eslint; the services run Node 24.
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]

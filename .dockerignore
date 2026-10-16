@@ -1,0 +1,9 @@
+# The kit ships to services through GitHub Packages and has no image of its own; this keeps any build context lean anyway.
+node_modules
+dist
+coverage
+.git
+.github
+*.log
+.env
+.env.*

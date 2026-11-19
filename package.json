@@ -1,6 +1,6 @@
 {
   "name": "@dmitra088/nextshop-service-kit",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "NextShop shared Express helpers: env validation, logging, errors, validation, pg pool, health and auth guards.",
   "type": "module",
   "license": "UNLICENSED",

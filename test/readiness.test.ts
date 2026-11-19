@@ -201,7 +201,10 @@ describe("readinessRouter", () => {
     // Destroyed with the connection's error, and only once: the query's rejection comes after, and finds it answered.
     expect(client.release).toHaveBeenCalledExactlyOnceWith(dropped);
     expect(client.poolListener).not.toHaveBeenCalled();
-    expect(vi.getTimerCount()).toBe(0);
+    // The check's timer is cleared: past its deadline nothing is released again. (Not vi.getTimerCount(): that also
+    // counts timers other code starts meanwhile, such as fetch's keep-alive from an earlier test, which flakes on Linux.)
+    await vi.advanceTimersByTimeAsync(2_000);
+    expect(client.release).toHaveBeenCalledOnce();
   });
 
   it("leaves an 'error' from a connection it already destroyed to the pool", async () => {
@@ -249,10 +252,11 @@ describe("readinessRouter", () => {
     // Destroyed, which ends the query, so the hung check holds no pooled connection.
     expect(client.release).toHaveBeenCalledExactlyOnceWith(true);
 
-    // The ended query fails late: handled (vitest fails the run on an unhandled rejection), and not released twice.
+    // The ended query fails late: handled (vitest fails the run on an unhandled rejection), and not released twice,
+    // however long the clock runs on.
     await settle();
+    await vi.advanceTimersByTimeAsync(2_000);
     expect(client.release).toHaveBeenCalledOnce();
-    expect(vi.getTimerCount()).toBe(0);
   });
 
   it("returns a connection that arrives after the deadline to the pool, without querying on it", async () => {
@@ -278,7 +282,9 @@ describe("readinessRouter", () => {
     const res = callRouter(readinessRouter({ service: SERVICE, sha: SHA, pool: asPool, timeoutMs: 500 }));
     await settle();
     expect(res.body).toEqual({ ok: true, service: SERVICE, sha: SHA });
-    expect(vi.getTimerCount()).toBe(0);
+    // A timer still armed would destroy the pooled client at 500 ms (release(true)); it stays released once, plainly.
+    await vi.advanceTimersByTimeAsync(500);
+    expect(client.release).toHaveBeenCalledExactlyOnceWith();
   });
 
   it("answers GET /readyz only", async () => {

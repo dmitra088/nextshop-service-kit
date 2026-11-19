@@ -9,7 +9,11 @@ export type ValidationSchemas = {
 };
 
 export type ValidationIssue = {
-  location: keyof ValidationSchemas;
+  /**
+   * `validate()` itself only reports params, query and body. `"headers"` is for handlers that check a header themselves
+   * (`Idempotency-Key`) and report it in the same shape through AppError details.
+   */
+  location: keyof ValidationSchemas | "headers";
   /** Dotted path inside that location, such as `items.0.qty`. Empty for the location itself. */
   path: string;
   message: string;

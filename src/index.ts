@@ -1,8 +1,9 @@
 export { EnvError, formatEnvIssues, loadEnv, parseEnv } from "./env.js";
 export { createLogger, httpLogger, isHealthCheck } from "./logger.js";
 export type { CreateLoggerOptions, HttpLoggerOptions, Logger } from "./logger.js";
-export { AppError, errorBody, errorHandler, notFoundHandler } from "./errors.js";
-export type { ErrorBody } from "./errors.js";
+export { AppError, errorBody, errorHandler, notFoundHandler, pgErrorOf, toAppError } from "./errors.js";
+export type { ErrorBody, PgErrorInfo } from "./errors.js";
+export { maskEmail } from "./mask.js";
 export { validate } from "./validate.js";
 export type { ValidationIssue, ValidationSchemas } from "./validate.js";
 export { isWriteMethod, requireJson, requireSameOrigin } from "./request-guards.js";

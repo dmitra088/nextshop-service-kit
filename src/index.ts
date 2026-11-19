@@ -9,6 +9,8 @@ export type { ValidationIssue, ValidationSchemas } from "./validate.js";
 export { isWriteMethod, requireJson, requireSameOrigin } from "./request-guards.js";
 export { createPool } from "./db.js";
 export type { CreatePoolOptions } from "./db.js";
+export { migrate, migrateOrExit } from "./migrate.js";
+export type { MigrateOptions } from "./migrate.js";
 export { healthRouter } from "./health.js";
 export type { HealthRouterOptions } from "./health.js";
 export { ADMIN_ROLES, hasAdminRole } from "./roles.js";

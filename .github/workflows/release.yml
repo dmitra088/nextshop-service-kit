@@ -20,6 +20,21 @@ jobs:
     name: Publish to GitHub Packages
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    # The tests run again before publishing, and test/migrate.test.ts needs a database.
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d postgres"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 20
+    env:
+      TEST_DATABASE_ADMIN_URL: postgres://postgres:postgres@localhost:5432/postgres
     steps:
       - uses: actions/checkout@v7
 

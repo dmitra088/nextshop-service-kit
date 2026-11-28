@@ -3,7 +3,7 @@
   "version": "0.2.0",
   "description": "NextShop shared Express helpers: env validation, logging, errors, validation, pg pool, health and auth guards.",
   "type": "module",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/dmitra088/nextshop-service-kit.git"

@@ -1,5 +1,12 @@
 # @dmitra088/nextshop-service-kit
 
+[![CI](https://github.com/dmitra088/nextshop-service-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/dmitra088/nextshop-service-kit/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+> Part of **[NextShop](https://github.com/dmitra088/nextshop-infra)**: Next.js 16 multi-zone microfrontends with Express 5 + PostgreSQL
+> services. [Live demo](https://140-245-254-0.sslip.io) · [Architecture](https://github.com/dmitra088/nextshop-infra/blob/main/docs/architecture.md) ·
+> [All ten repos](https://github.com/dmitra088/nextshop-infra#repos)
+
 Shared Express 5 helpers for the NextShop services (auth, catalog, order): env validation, logging, errors and
 Postgres error mapping, request validation, pagination, CSRF and content-type guards, rate limiting, a pg pool,
 migrations at startup, health and readiness routes, session guards, internal-route auth, service-to-service calls and
@@ -192,3 +199,7 @@ range, so keep the version at the last published one until the release commit.
 1. `npm version <x.y.z> --workspaces=false` in the release commit.
 2. Push a tag `v<x.y.z>`. `release.yml` checks that the tag matches `package.json`, runs lint, typecheck, test and
    build, then publishes to GitHub Packages.
+
+## License
+
+[MIT](LICENSE) © 2026 Debjoy Mitra

@@ -5,7 +5,7 @@
 
 > Part of **[NextShop](https://github.com/dmitra088/nextshop-infra)**: Next.js 16 multi-zone microfrontends with Express 5 + PostgreSQL
 > services. [Live demo](https://140-245-254-0.sslip.io) · [Architecture](https://github.com/dmitra088/nextshop-infra/blob/main/docs/architecture.md) ·
-> [All ten repos](https://github.com/dmitra088/nextshop-infra#repos)
+> [All eleven repos](https://github.com/dmitra088/nextshop-infra#repos)
 
 Shared Express 5 helpers for the NextShop services (auth, catalog, order): env validation, logging, errors and
 Postgres error mapping, request validation, pagination, CSRF and content-type guards, rate limiting, a pg pool,
